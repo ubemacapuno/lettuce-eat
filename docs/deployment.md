@@ -212,11 +212,27 @@ reach the app, but there's no reason to leave signup open.
 ```bash
 cd lettuce-eat
 git pull
-docker compose up -d --build
+docker compose build --pull && docker compose up -d
 ```
+
+`--pull` matters: without it Docker reuses the cached `dunglas/frankenphp`
+base image, and PHP security releases never reach the container. Confirm with
+`docker exec lettuce-eat php -v`.
 
 Migrations run on boot. Your database and storage survive because they live in
 `./data`, outside the image.
+
+---
+
+## Monitoring
+
+This app is watched by Uptime Kuma, which polls its `/up` route over the
+tailnet every minute. Its logs are also
+browsable in Dozzle. Both are set up outside this repo, on the Pi itself.
+
+If you change the published port (`127.0.0.1:8080` in `compose.yaml`), the
+`tailscale serve` rule, or the `/up` route, update the monitor too, or it goes
+stale.
 
 ---
 
