@@ -30,4 +30,5 @@ for i in $(seq 1 30); do
   sleep 2
 done
 
-echo "Warning: app did not report healthy after rebuild. Check: docker compose logs -f" >&2
+echo "Error: app did not report healthy after rebuild. Check: docker compose logs -f" >&2
+exit 1
